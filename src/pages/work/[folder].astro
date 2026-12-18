@@ -243,11 +243,11 @@ const structuredData = {
     box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 55%, transparent), inset 0 0 0 1px color-mix(in srgb, #fff 18%, transparent);
   }
   :global(:root[data-theme='dark']) .plate { background: color-mix(in srgb, var(--page) 58%, transparent); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), inset 0 0 0 1px rgba(255, 255, 255, .08); }
-  .crumb { width: fit-content; font-size: 13px; color: color-mix(in srgb, var(--ink) 62%, transparent); text-decoration: none; }
+  .crumb { width: fit-content; font-size: var(--t-meta); color: color-mix(in srgb, var(--ink) 62%, transparent); text-decoration: none; }
   .crumb::before { content: '← '; }
   .crumb:hover, .crumb:focus-visible { color: var(--brand); }
-  h1 { font-size: clamp(40px, min(5vw, 8svh), 80px); font-weight: 500; line-height: .95; letter-spacing: -.045em; }
-  .desc { font-size: clamp(15px, 1.2vw, 17px); line-height: 1.45; color: color-mix(in srgb, var(--ink) 72%, transparent); }
+  h1 { font-size: var(--t-page); font-weight: 500; line-height: .95; letter-spacing: -.045em; }
+  .desc { font-size: var(--t-base); text-wrap: pretty; line-height: 1.45; color: color-mix(in srgb, var(--ink) 72%, transparent); }
 
   /* companies in this folder: logos the same visual size, one line each */
   .companies { list-style: none; margin: clamp(28px, 5svh, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
@@ -255,17 +255,17 @@ const structuredData = {
   :global(:root[data-theme='dark']) .co { background: linear-gradient(165deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .025) 45%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .17), inset 0 0 0 1px rgba(255, 255, 255, .1); }
   .logo { display: inline-flex; align-items: center; width: fit-content; height: 64px; padding: 0 16px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
   .logo img { display: block; }
-  .co-name { font-size: 20px; font-weight: 500; }
+  .co-name { font-size: var(--t-h5); font-weight: 500; }
   .co-text { display: flex; flex-direction: column; gap: 6px; }
-  .co-about { font-size: 15px; line-height: 1.45; color: var(--muted); }
-  .co-link { width: fit-content; font-size: 14px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: .2em; }
+  .co-about { font-size: var(--t-base); line-height: 1.45; color: var(--muted); }
+  .co-link { width: fit-content; font-size: var(--t-ui); color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand); text-underline-offset: .2em; }
   .co-link:hover { color: var(--brand-ink); }
 
   .body { position: relative; }
   .group { position: relative; isolation: isolate; padding-top: clamp(56px, 10svh, 112px); }
   .g-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: clamp(16px, 2.6svh, 26px); }
-  h2 { font-size: clamp(28px, 2.8vw, 40px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
-  .g-note { font-size: 15px; font-style: italic; color: var(--muted); }
+  h2 { font-size: var(--t-h2); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
+  .g-note { font-size: var(--t-ui); font-style: italic; color: var(--muted); }
 
   /* a soft band of warm light behind the glass (so the glass has something to frost) */
   .g-tiles::before, .g-matchups::before, .g-archive::before {
@@ -277,7 +277,7 @@ const structuredData = {
   /* filters */
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
   .filters button {
-    min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; color: var(--ink);
+    min-height: 40px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: var(--t-ui); cursor: pointer; color: var(--ink);
     background: color-mix(in srgb, var(--page) 55%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); transition: border-color .2s ease, background .2s ease, color .2s ease;
   }
@@ -297,13 +297,13 @@ const structuredData = {
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transition: transform 1s var(--ease); }
   .p-text { display: flex; flex-direction: column; justify-content: center; }
   .project:hover .shot img { transform: scale(1.025); }
-  .p-meta { font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-ink); }
-  h3 { margin-top: 8px; font-size: clamp(26px, 2.4vw, 36px); font-weight: 500; line-height: 1.08; letter-spacing: -.03em; }
-  .p-desc { margin-top: 12px; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.6; text-wrap: pretty; }
+  .p-meta { font-size: var(--t-meta); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-ink); }
+  h3 { margin-top: 8px; font-size: var(--t-h3); font-weight: 500; line-height: 1.08; letter-spacing: -.03em; }
+  .p-desc { margin-top: 12px; font-size: var(--t-body); line-height: 1.6; text-wrap: pretty; }
   .p-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
   .pill {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px;
-    font-size: 14px; font-weight: 500; color: var(--ink); text-decoration: none;
+    font-size: var(--t-ui); font-weight: 500; color: var(--ink); text-decoration: none;
     background: color-mix(in srgb, var(--page) 60%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
     border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
@@ -328,17 +328,17 @@ const structuredData = {
   .tile:hover, .tile:focus-visible { transform: translateY(-3px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 0 0 1px color-mix(in srgb, var(--brand) 45%, transparent), 0 26px 46px -34px rgba(40, 20, 8, .55); }
   .tile:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
   .t-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-right: 22px; position: relative; }
-  .tag { white-space: nowrap; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--brand-ink); background: color-mix(in srgb, var(--brand) 10%, transparent); }
-  .mkt { font-size: 12px; white-space: nowrap; color: var(--muted); }
+  .tag { white-space: nowrap; padding: 4px 10px; border-radius: 999px; font-size: var(--t-micro); font-weight: 500; letter-spacing: .02em; color: var(--brand-ink); background: color-mix(in srgb, var(--brand) 10%, transparent); }
+  .mkt { font-size: var(--t-micro); white-space: nowrap; color: var(--muted); }
   .t-go { position: absolute; right: 0; top: 2px; color: var(--muted); transition: transform .25s var(--ease), color .2s ease; }
   .tile:hover .t-go { color: var(--brand); transform: translate(2px, -2px); }
-  .t-title { font-size: clamp(18px, 1.35vw, 20px); font-weight: 500; line-height: 1.3; letter-spacing: -.012em; text-wrap: pretty; }
-  .t-foot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+  .t-title { font-size: var(--t-h5); font-weight: 500; line-height: 1.3; letter-spacing: -.012em; text-wrap: pretty; }
+  .t-foot { margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: var(--t-meta); }
   .t-co { font-weight: 500; }
   .t-for { color: var(--muted); }
 
   /* head-to-heads: read like the other cards (the same title size), "vs" in orange between the names */
-  .vs { overflow-wrap: anywhere; font-size: clamp(18px, 1.35vw, 20px); font-weight: 500; line-height: 1.3; letter-spacing: -.012em; }
+  .vs { overflow-wrap: anywhere; font-size: var(--t-h5); font-weight: 500; line-height: 1.3; letter-spacing: -.012em; }
   .vs-x { font-size: .85em; font-style: italic; font-weight: 400; color: var(--brand-ink); }
   .vs-alt { font-weight: 400; font-style: italic; color: var(--muted); }
   .matchups .tile { min-height: 150px; }
@@ -353,32 +353,32 @@ const structuredData = {
   :global(:root[data-theme='dark']) .row + .row { border-top-color: rgba(255, 255, 255, .08); }
   .row + .row { border-top: 1px solid var(--line); }
   .row a { display: grid; grid-template-columns: minmax(0, 1fr) auto 24px; align-items: baseline; gap: 18px; padding: 14px 0; color: var(--ink); text-decoration: none; }
-  .r-title { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.4; transition: color .2s ease; }
-  .r-meta { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .r-title { font-size: var(--t-base); line-height: 1.4; transition: color .2s ease; }
+  .r-meta { font-size: var(--t-meta); color: var(--muted); white-space: nowrap; }
   .r-go { color: var(--muted); transition: transform .25s var(--ease), color .2s ease; }
   .row a:hover .r-title, .row a:focus-visible .r-title { color: var(--brand-ink); }
   .row a:hover .r-go { color: var(--brand); transform: translate(2px, -2px); }
 
   /* sealed folder */
   .sealed-note { position: relative; display: grid; justify-items: start; gap: 18px; padding-block: clamp(56px, 10svh, 112px) 0; }
-  .sealed-note > p { max-width: 30em; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; }
-  .stamp { padding: 10px 18px 9px; border: 2px solid currentColor; border-radius: 6px; outline: 1px solid currentColor; outline-offset: 4px; font-size: 22px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); rotate: -5deg; }
+  .sealed-note > p { max-width: 30em; font-size: var(--t-lead); line-height: 1.5; }
+  .stamp { padding: 10px 18px 9px; border: 2px solid currentColor; border-radius: 6px; outline: 1px solid currentColor; outline-offset: 4px; font-size: var(--t-h4); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-ink); rotate: -5deg; }
   .reviewer { display: flex; align-items: flex-end; gap: 16px; margin: 24px 0 0; border-bottom: 1px solid var(--line); }
-  .reviewer figcaption { padding-bottom: 14px; font-size: 16px; font-style: italic; color: var(--muted); }
+  .reviewer figcaption { padding-bottom: 14px; font-size: var(--t-base); font-style: italic; color: var(--muted); }
 
   /* Kafka at the end of the folder: a pause, then her on the line with one remark */
   .verdict { display: flex; align-items: flex-end; gap: 14px; margin: clamp(96px, 15svh, 150px) 0 0; }
   .v-crow { line-height: 0; }
-  .verdict figcaption { padding-bottom: 6px; font-size: 16px; font-style: italic; color: var(--muted); }
+  .verdict figcaption { padding-bottom: 6px; font-size: var(--t-base); font-style: italic; color: var(--muted); }
 
   /* the other folders, as paper tabs (the same in both themes) */
   .others { margin-top: clamp(72px, 12svh, 140px); padding-top: 24px; border-top: 1px solid var(--line); }
   .others.after { margin-top: 0; }
-  .others h2 { font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .others h2 { font-size: var(--t-ui); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .others a {
     display: inline-flex; align-items: center; min-height: 44px; padding: 10px 18px; border-radius: 14px 14px 4px 4px;
-    background: #F2EDE5; color: #1B1A17; font-size: 16px; font-weight: 500; text-decoration: none; transition: transform .3s var(--ease);
+    background: #F2EDE5; color: #1B1A17; font-size: var(--t-base); font-weight: 500; text-decoration: none; transition: transform .3s var(--ease);
   }
   :global(:root[data-theme='dark']) .others a { background: linear-gradient(to bottom, rgba(255, 255, 255, .09), rgba(255, 255, 255, .04)); color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .17), inset 0 0 0 1px rgba(255, 255, 255, .08); }
   .others a:hover, .others a:focus-visible { transform: translateY(-3px); }

@@ -106,13 +106,13 @@ const buildIstTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata'
   }
   :global(:root[data-theme='dark']) .plate { --plate: #0D0D0D; }
 
-  .plate-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; font-size: 15px; line-height: 1.5; }
+  .plate-top { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; font-size: var(--t-ui); line-height: 1.5; }
   .col { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
   .col a { color: var(--plate-ink); min-height: 28px; display: inline-flex; align-items: center; gap: .3em; }
   .col a:hover { color: #FF6A2B; }
   .col a[aria-disabled='true'] { color: var(--plate-muted); cursor: default; }
-  .soon { font-size: 10px; color: var(--plate-muted); }
-  .col-label { font-size: 12px; line-height: 28px; color: var(--plate-muted); }
+  .soon { font-size: var(--t-micro); color: var(--plate-muted); }
+  .col-label { font-size: var(--t-micro); line-height: 28px; color: var(--plate-muted); }
   .ai-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
   .col a.llms { color: var(--plate-muted); }
   .col a.llms:hover { color: #FF6A2B; }
@@ -120,7 +120,7 @@ const buildIstTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata'
   .col-meta p { margin: 0; line-height: 28px; }
   .meta-info, .meta-links { display: flex; flex-direction: column; align-items: inherit; gap: 4px; }
   /* "Open to work": a quiet row like the others, with a small static sailboat */
-  .open { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; line-height: 28px; color: var(--plate-muted) !important; font-size: 15px; }
+  .open { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; line-height: 28px; color: var(--plate-muted) !important; font-size: var(--t-ui); }
   .open:hover, .open:focus-visible { color: #FF6A2B !important; }
   /* the way to Kafka's page (the only one on the site, apart from the crow herself) */
   .col a.kafka-link { color: var(--plate-muted); }
@@ -203,7 +203,7 @@ const buildIstTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata'
     .silhouette { -webkit-mask-size: 100% 100%; mask: radial-gradient(ellipse 46% 170% at 50% 100%, #000 55%, transparent 100%); -webkit-mask: radial-gradient(ellipse 46% 170% at 50% 100%, #000 55%, transparent 100%); }
   }
   @media (max-width: 620px) { .signoff { margin-top: 76px; } }
-  @media (max-width: 420px) { .plate-top { font-size: 14px; gap: 18px 16px; } .col-meta { column-gap: 16px; } .ai-links { gap: 0 14px; } .col-ai, .col-meta { padding-top: 14px; } }
+  @media (max-width: 420px) { .plate-top { gap: 18px 16px; } .col-meta { column-gap: 16px; } .ai-links { gap: 0 14px; } .col-ai, .col-meta { padding-top: 14px; } }
 </style>
 
 <script>

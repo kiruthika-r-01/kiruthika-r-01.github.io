@@ -40,7 +40,7 @@ const { faqs, sources } = Astro.props;
 <style>
   .notes { margin-top: clamp(64px, 10svh, 104px); interpolate-size: allow-keywords; }
   section + section { margin-top: clamp(48px, 7svh, 72px); }
-  h2 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 500; line-height: 1.15; letter-spacing: -.03em; }
+  h2 { margin: 0; font-size: clamp(24px, 2vw, 28px); font-weight: 500; line-height: 1.15; letter-spacing: -.03em; }
   .rows { margin-top: clamp(16px, 2.4svh, 24px); border-top: 1px solid var(--line); }
   .rows details { border-bottom: 1px solid var(--line); }
 
@@ -48,7 +48,7 @@ const { faqs, sources } = Astro.props;
   summary::-webkit-details-marker { display: none; }
   summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 6px; }
   .rows summary { padding-block: clamp(16px, 1.5vw, 20px); }
-  .q { flex: 1; font-size: clamp(18px, 1.45vw, 21px); font-weight: 500; line-height: 1.35; letter-spacing: -.014em; text-wrap: pretty; transition: color .2s ease; }
+  .q { flex: 1; font-size: clamp(16px, 1.2vw, 17px); font-weight: 500; line-height: 1.35; letter-spacing: -.014em; text-wrap: pretty; transition: color .2s ease; }
 
   /* plus that becomes a minus */
   .sign { position: relative; flex: none; width: 14px; height: 14px; margin-right: 2px; color: var(--muted); transition: color .2s ease; }
@@ -62,7 +62,7 @@ const { faqs, sources } = Astro.props;
   details[open]::details-content { block-size: auto; opacity: 1; }
 
   .answer { padding: 0 40px 22px 0; }
-  .answer :global(p), .answer :global(li) { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+  .answer :global(p), .answer :global(li) { font-size: 16px; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
   .answer :global(* + p), .answer :global(* + ul), .answer :global(* + ol) { margin-top: .8em; }
 
   .sources { border-block: 1px solid var(--line); }

@@ -238,9 +238,9 @@ const structuredData = {
     padding-block: clamp(28px, 7svh, 88px) clamp(28px, 6svh, 72px);
   }
   .kicker { display: flex; align-items: center; gap: 12px; }
-  .kicker .n { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: .02em; }
+  .kicker .n { font-size: var(--t-ui); font-weight: 500; color: var(--muted); letter-spacing: .02em; }
   .rule { width: 56px; height: 1px; background: color-mix(in srgb, var(--ink) 16%, transparent); }
-  .kicker em { font-size: clamp(24px, 1.9vw, 28px); font-style: italic; line-height: 1; letter-spacing: -.02em; color: var(--brand); }
+  .kicker em { font-size: var(--t-h4); font-style: italic; line-height: 1; letter-spacing: -.02em; color: var(--brand-ink); }
 
   .name-block { --t: clamp(110px, min(25vw, 38svh), 340px); }
   .name { margin: 0; font-size: var(--t); font-weight: 500; line-height: .8; letter-spacing: -.06em; white-space: nowrap; }
@@ -254,7 +254,7 @@ const structuredData = {
   @keyframes perch-land { from { opacity: 0; translate: -47.7% -48px; } 70% { opacity: 1; translate: -47.7% 3px; } to { opacity: 1; translate: -47.7% 0; } }
   .says {
     position: absolute; left: calc(100% + 14px); bottom: 70%; width: max-content; max-width: 19em; text-wrap: balance;
-    font-size: clamp(16px, 1.4vw, 19px); font-style: italic; font-weight: 400; line-height: 1.3; letter-spacing: -.01em; color: var(--muted);
+    font-size: var(--t-base); font-style: italic; font-weight: 400; line-height: 1.3; letter-spacing: -.01em; color: var(--muted);
     opacity: 0; translate: -4px 0; transition: opacity .3s ease, translate .3s var(--ease);
   }
   .says[data-show] { opacity: 1; translate: 0 0; }
@@ -265,7 +265,7 @@ const structuredData = {
   .says[data-side='up'][data-show] { translate: -50% 0; }
   .stamp { transition: filter .3s ease; }   /* filter, not opacity: the stamp's entrance animation holds its opacity */
   .stamp[data-hush] { filter: opacity(.12); }
-  .dek { margin-top: clamp(18px, 3svh, 30px); max-width: 32em; text-wrap: balance; font-size: clamp(19px, 1.7vw, 24px); font-style: italic; line-height: 1.35; color: var(--muted); }
+  .dek { margin-top: clamp(18px, 3svh, 30px); max-width: 32em; text-wrap: balance; font-size: var(--t-lead); font-style: italic; line-height: 1.35; color: var(--muted); }
 
   /* the one stamp: inked, slightly worn, a little crooked */
   .stamp {
@@ -277,8 +277,8 @@ const structuredData = {
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation: stamp .32s cubic-bezier(.5, 0, .75, 0) .7s both;
   }
-  .stamp-main { font-size: clamp(26px, 2.6vw, 36px); font-weight: 600; line-height: 1; letter-spacing: .14em; margin-right: -.14em; }
-  .stamp-sub { font-size: 11px; font-weight: 600; letter-spacing: .2em; margin-right: -.2em; }
+  .stamp-main { font-size: var(--t-h3); font-weight: 600; line-height: 1; letter-spacing: .14em; margin-right: -.14em; }
+  .stamp-sub { font-size: var(--t-micro); font-weight: 600; letter-spacing: .2em; margin-right: -.2em; }
   @keyframes stamp { from { opacity: 0; scale: 1.5; } 80% { opacity: 1; scale: .97; } to { opacity: 1; scale: 1; } }
 
   /* ---- the sections: a heading column on the left, the content on the right, hairlines between */
@@ -288,18 +288,18 @@ const structuredData = {
   }
   .side { grid-column: 1 / span 4; position: sticky; top: calc(var(--hh, var(--header-height)) + 32px); align-self: start; }
   .main { grid-column: 6 / -1; max-width: 44rem; }
-  h2 { font-size: clamp(38px, 4.4vw, 64px); font-weight: 500; line-height: 1; letter-spacing: -.045em; }
+  h2 { font-size: var(--t-display); font-weight: 500; line-height: 1; letter-spacing: -.045em; }
   h2 em { font-style: italic; }
-  .aside { margin-top: 14px; max-width: 18em; font-size: 15px; font-style: italic; color: var(--muted); }
-  .label { font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .aside { margin-top: 14px; max-width: 18em; font-size: var(--t-ui); font-style: italic; color: var(--muted); }
+  .label { font-size: var(--t-meta); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .label.orange { color: var(--brand-ink); }
 
   /* the file: one row per fact, label left, value right */
   .record { margin: 0; border-top: 1px solid var(--line); }
   .record div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 13px; border-bottom: 1px solid var(--line); }
-  .record dt { font-size: 14px; color: var(--muted); }
-  .record dd { margin: 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.35; }
-  .record sup { margin-left: 2px; font-size: 12px; }
+  .record dt { font-size: var(--t-ui); color: var(--muted); }
+  .record dd { margin: 0; font-size: var(--t-h5); line-height: 1.35; }
+  .record sup { margin-left: 2px; font-size: var(--t-micro); }
   .record sup a, .note .fn { color: var(--brand-ink); text-decoration: none; font-variant-numeric: tabular-nums; }
   /* Whiskey: looks like a name you are not supposed to click */
   .whiskey {
@@ -314,41 +314,41 @@ const structuredData = {
     animation: hush .35s var(--ease) both;
   }
   .hush[hidden] { display: none; }
-  .hush-label { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-ink); }
-  .hush-text { font-size: 16px; font-style: italic; line-height: 1.45; }
+  .hush-label { font-size: var(--t-micro); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brand-ink); }
+  .hush-text { font-size: var(--t-base); font-style: italic; line-height: 1.45; }
   @keyframes hush { from { opacity: 0; translate: 0 -4px; } to { opacity: 1; translate: 0 0; } }
   .redact { display: inline-block; width: 9.5em; max-width: 100%; height: .92em; vertical-align: -.1em; border-radius: 2px; background: var(--ink); cursor: help; }
   .live { display: inline-flex; align-items: center; gap: 10px; }
   .pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
   .pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--brand); animation: pulse 2.4s ease-out infinite; }
   @keyframes pulse { from { opacity: .6; scale: 1; } to { opacity: 0; scale: 3; } }
-  .note { margin-top: 18px; max-width: 34em; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .note { margin-top: 18px; max-width: 34em; font-size: var(--t-ui); line-height: 1.55; color: var(--muted); }
 
   /* the account: read like an essay */
-  .prose p { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.7; letter-spacing: -.006em; text-wrap: pretty; }
+  .prose p { font-size: var(--t-body); line-height: 1.7; letter-spacing: -.006em; text-wrap: pretty; }
   .prose * + p { margin-top: 1.15em; }
-  .prose .lead { font-size: clamp(22px, 2vw, 28px); line-height: 1.45; letter-spacing: -.018em; }
-  .prose p.label { margin-top: clamp(40px, 7svh, 72px); font-size: 13px; line-height: 1.4; letter-spacing: .08em; }
+  .prose .lead { font-size: var(--t-h4); line-height: 1.45; letter-spacing: -.018em; }
+  .prose p.label { margin-top: clamp(40px, 7svh, 72px); font-size: var(--t-meta); line-height: 1.4; letter-spacing: .08em; }
   .prose .label + p { margin-top: 18px; }
   /* a long pause before the truth */
   .turn { margin-top: clamp(96px, 16svh, 170px); }
-  .prose .blunt { text-wrap: balance; margin-top: 14px; font-size: clamp(30px, 3.4vw, 48px); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; }
+  .prose .blunt { text-wrap: balance; margin-top: 14px; font-size: var(--t-h2); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; }
   .prose .blunt + .blunt { margin-top: 6px; }
   .prose .blunt + p:not(.blunt) { margin-top: 32px; }
   .editors-note { margin-top: clamp(48px, 8svh, 80px); padding: 20px 22px; border: 1px solid var(--line); border-left: 2px solid var(--brand); border-radius: 4px 12px 12px 4px; }
-  .editors-note p:not(.label) { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--muted); }
-  .prose .editors-note .label { margin-top: 0; font-size: 12px; }
+  .editors-note p:not(.label) { margin-top: 8px; font-size: var(--t-base); line-height: 1.6; color: var(--muted); }
+  .prose .editors-note .label { margin-top: 0; font-size: var(--t-micro); }
 
   /* field notes: two short lists */
   .lists { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); }
-  h3 { padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+  h3 { padding-bottom: 12px; border-bottom: 1px solid var(--ink); font-size: var(--t-ui); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
   ul { margin: 0; padding: 0; list-style: none; }
-  li { position: relative; padding: 11px 0 11px 1.5em; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1.35vw, 19px); line-height: 1.4; }
+  li { position: relative; padding: 11px 0 11px 1.5em; border-bottom: 1px solid var(--line); font-size: var(--t-body); line-height: 1.4; }
   /* a quiet tally in the margin: plus for what she favours, minus for what she opposes */
   li::before { position: absolute; left: .1em; top: 11px; color: var(--brand); font-weight: 400; }
   .lists > div:first-child li::before { content: '+'; }
   .lists > div:last-child li::before { content: '−'; }
-  .interests { margin-top: clamp(36px, 6svh, 56px); padding-left: 18px; border-left: 2px solid color-mix(in srgb, var(--brand) 70%, transparent); font-size: clamp(18px, 1.45vw, 21px); line-height: 1.6; }
+  .interests { margin-top: clamp(36px, 6svh, 56px); padding-left: 18px; border-left: 2px solid color-mix(in srgb, var(--brand) 70%, transparent); font-size: var(--t-body); line-height: 1.6; }
   .interests .label { display: block; margin-bottom: 10px; color: var(--brand-ink); }
 
 
@@ -360,13 +360,13 @@ const structuredData = {
   .spot-bird :global(.crow-caw) { display: none; }
   .spot-rule { width: 96px; height: 1px; background: color-mix(in srgb, var(--ink) 22%, transparent); opacity: 0; transition: opacity .3s ease; }
   .spot[data-here] .spot-rule { opacity: 1; }
-  .spot-says { max-width: 15em; font-size: 16px; font-style: italic; line-height: 1.4; color: var(--muted); opacity: 0; translate: 0 4px; transition: opacity .35s ease .1s, translate .35s var(--ease) .1s; }
+  .spot-says { max-width: 15em; font-size: var(--t-base); font-style: italic; line-height: 1.4; color: var(--muted); opacity: 0; translate: 0 4px; transition: opacity .35s ease .1s, translate .35s var(--ease) .1s; }
   .spot[data-here] .spot-bird :global([data-crow]) { opacity: 1; }
   .spot[data-here] .spot-says { opacity: 1; translate: 0 0; }
   /* the pause before the dustbin: she waits there, on the right */
   .turn { position: relative; }
   .turn .spot { position: absolute; right: 0; bottom: calc(100% + 24px); margin: 0; flex-direction: row-reverse; align-items: flex-end; gap: 14px; }
-  .prose .turn .spot-says { margin: 0 0 30px; text-align: right; font-size: 16px; line-height: 1.4; }
+  .prose .turn .spot-says { margin: 0 0 30px; text-align: right; font-size: var(--t-base); line-height: 1.4; }
   /* the hero bird steps away while she is elsewhere */
   .perch :global([data-crow]) { transition: opacity .25s ease; }
   .perch[data-away] :global([data-crow]), .perch[data-away] .says { opacity: 0; }
@@ -392,21 +392,21 @@ const structuredData = {
     .side .spot { position: absolute; right: var(--gutter); top: 0; translate: 0 -100%; margin: 0; flex-direction: row-reverse; align-items: flex-end; gap: 10px; }
     .side .spot-rule, .side .spot-bird { margin-left: 0; }
     .side .spot-rule { display: none; }
-    .side .spot-says, .turn .spot-says { max-width: 12em; margin-bottom: 18px; text-align: right; font-size: 14px; }
+    .side .spot-says, .turn .spot-says { max-width: 12em; margin-bottom: 18px; text-align: right; font-size: var(--t-ui); }
   }
   @media (max-width: 620px) {
     .rule { width: 40px; }
     .hero { padding-bottom: 76px; }   /* room for her first perch on the line below */
     .name-block { --t: min(30vw, 150px); }
     .perch :global(svg) { width: .64em; }
-    .says { font-size: 14px; }   /* on a phone she usually speaks from above (the script picks the side) */
+    .says { font-size: var(--t-ui); }   /* on a phone she usually speaks from above (the script picks the side) */
     /* on phones the stamp sits just under the kicker, leaving the open space above her free for what she says */
     .hero { justify-content: flex-start; }
     .name-block { margin-top: auto; }
     .stamp { position: static; align-self: flex-end; margin: 28px 6px 0 0; padding: 10px 16px; gap: 4px; }
-    .stamp-main { font-size: 24px; }
-    .stamp-sub { font-size: 9px; }
+    .stamp-sub { letter-spacing: .08em; margin-right: -.08em; white-space: nowrap; }   /* one line even on the smallest phones */
     .record div { grid-template-columns: 1fr; gap: 2px; }
     .lists { grid-template-columns: 1fr; }
   }
+  @media (max-width: 359px) { .stamp { padding-inline: 10px; } .stamp-sub { letter-spacing: 0; margin-right: 0; } }
 </style>

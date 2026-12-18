@@ -159,13 +159,13 @@ const structuredData = {
 <style>
   /* ---- intro: compact, so the timeline begins in the first fold */
   .c-intro { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 32px; padding-block: clamp(32px, 7svh, 88px) clamp(28px, 5svh, 56px); }
-  h1 { grid-column: 1; font-size: clamp(44px, min(6.4vw, 10svh), 96px); font-weight: 500; line-height: .98; letter-spacing: -.045em; }
+  h1 { grid-column: 1; font-size: var(--t-page); font-weight: 500; line-height: .98; letter-spacing: -.045em; }
   h1 em { font-style: italic; font-weight: 450; }
-  .support { grid-column: 1; font-size: clamp(18px, 1.6vw, 22px); color: var(--muted); }
+  .support { grid-column: 1; font-size: var(--t-lead); color: var(--muted); }
   .resume {
     grid-column: 2; grid-row: 1 / span 2; align-self: end;
     display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px;
-    font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none;
+    font-size: var(--t-ui); font-weight: 500; color: var(--ink); text-decoration: none;
     background: color-mix(in srgb, var(--page) 60%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
     border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
@@ -187,17 +187,17 @@ const structuredData = {
   .job { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 28px); padding-block: clamp(40px, 8svh, 96px); border-bottom: 1px solid var(--line); }
   .job:last-child { border-bottom: 0; }
   .job-head { grid-column: 1 / span 4; position: sticky; top: calc(var(--hh, var(--header-height)) + 32px); align-self: start; padding-right: 48px; }
-  .when { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
-  h2 { margin-top: 6px; font-size: clamp(30px, 3.2vw, 46px); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; }
-  .role { margin-top: 6px; font-size: 17px; }
+  .when { font-size: var(--t-meta); color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  h2 { margin-top: 6px; font-size: var(--t-h2); font-weight: 500; line-height: 1.04; letter-spacing: -.035em; }
+  .role { margin-top: 6px; font-size: var(--t-body); }
   .points { grid-column: 6 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(16px, 2.6svh, 26px); }
-  .points li { max-width: 36em; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.6; letter-spacing: -.008em; text-wrap: pretty; }
+  .points li { max-width: 36em; font-size: var(--t-body); line-height: 1.6; letter-spacing: -.008em; text-wrap: pretty; }
   .points strong { font-weight: 600; color: var(--brand-ink); }
   .points em { font-style: italic; }
 
   /* ---- tools: quiet tiles, same family as the homepage testimonial grid */
   .tools { padding-top: clamp(72px, 12svh, 140px); }
-  .section-title { font-size: clamp(30px, 3vw, 40px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; margin-bottom: clamp(20px, 3svh, 32px); }
+  .section-title { font-size: var(--t-h2); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; margin-bottom: clamp(20px, 3svh, 32px); }
   .tool-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 196px), 1fr)); gap: 12px; }
   .tool {
     display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 16px; border-radius: 16px;
@@ -207,12 +207,12 @@ const structuredData = {
   .tool:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 40%, transparent), 0 12px 24px -16px rgba(70, 30, 10, .35); }
   .tool-logo { width: 40px; height: 40px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 10px; background: #fff; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .06); }
   .tool-logo img { width: 30px; height: 30px; object-fit: contain; }
-  .tool-mark { font-size: 15px; font-weight: 700; letter-spacing: -.04em; color: #1B1A17; }
-  .tool-name { font-size: 15px; font-weight: 500; line-height: 1.3; }
+  .tool-mark { font-size: var(--t-ui); font-weight: 700; letter-spacing: -.04em; color: #1B1A17; }
+  .tool-name { font-size: var(--t-ui); font-weight: 500; line-height: 1.3; }
 
   /* ---- competencies: one typographic line, orange italic separators */
   .comps { padding-block: clamp(72px, 12svh, 140px) clamp(48px, 8svh, 96px); }
-  .comp-line { list-style: none; margin: 0; padding: 0; max-width: 40em; font-size: clamp(18px, 1.6vw, 23px); font-weight: 400; line-height: 1.55; letter-spacing: -.01em; }
+  .comp-line { list-style: none; margin: 0; padding: 0; max-width: 40em; font-size: var(--t-lead); font-weight: 400; line-height: 1.55; letter-spacing: -.01em; }
   .comp-line li { display: inline; }
   .comp-line .c { white-space: nowrap; }
   .comp-line li:not(:last-child)::after { content: ' / '; font-style: italic; font-weight: 400; color: var(--brand); }
@@ -226,7 +226,6 @@ const structuredData = {
     .job { display: block; padding-block: 36px; }
     .job-head { position: relative; top: auto; padding-right: 0; }
     .points { margin-top: 18px; }
-    .points li { font-size: 18px; }
   }
 
 </style>

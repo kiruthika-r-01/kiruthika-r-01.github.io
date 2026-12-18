@@ -131,14 +131,14 @@ const structuredData = {
     padding-block: clamp(24px, 7svh, 88px) clamp(24px, 6svh, 72px);
   }
   /* the one orange moment of the fold */
-  .hello { grid-column: 1 / -1; margin-bottom: clamp(10px, 2svh, 20px); font-size: clamp(19px, 2.6svh, 21px); font-weight: 700; letter-spacing: -.01em; color: var(--brand); }
+  .hello { grid-column: 1 / -1; margin-bottom: clamp(10px, 2svh, 20px); font-size: var(--t-h5); font-weight: 700; letter-spacing: -.01em; color: var(--brand-ink); }
   h1 {
     grid-column: 1 / span 11; max-width: 11.5em;
-    font-size: clamp(40px, min(7vw, 11.5svh), 124px); font-weight: 500; line-height: .96; letter-spacing: -.048em; text-wrap: balance;
+    font-size: var(--t-hero); font-weight: 500; line-height: .96; letter-spacing: -.048em; text-wrap: balance;
   }
   h1 em { font-style: italic; font-weight: 400; }
-  .intro-copy { grid-column: 8 / -1; grid-row: 3; align-self: end; max-width: 28em; font-size: clamp(16px, min(1.3vw, 2.3svh), 19px); line-height: 1.6; }
-  .intro-links { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 1.3em; font-size: 16px; }
+  .intro-copy { grid-column: 8 / -1; grid-row: 3; align-self: end; max-width: 28em; font-size: var(--t-body); line-height: 1.6; text-wrap: pretty; }
+  .intro-links { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 1.3em; font-size: var(--t-base); }
   /* one underline only; orange appears on hover, focus and press */
   .intro-links a {
     display: inline-flex; align-items: center; gap: .35em; min-height: 40px; font-weight: 500;
@@ -175,7 +175,7 @@ const structuredData = {
   /* ------------------------------------------------------------ fold 2: testimonials */
   .words { display: flex; flex-direction: column; justify-content: center; padding-block: clamp(16px, 4svh, 48px); }
   .words { content-visibility: auto; contain-intrinsic-size: auto 100svh; }   /* fold 2: skipped until it scrolls near */
-  h2 { font-size: clamp(26px, min(3vw, 4.6svh), 40px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
+  h2 { font-size: var(--t-h2); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
   .words-stage {
     display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 28px); align-items: center;
     margin-top: clamp(16px, 4svh, 48px);
@@ -205,7 +205,7 @@ const structuredData = {
   .seats-note {
     display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 34em;
     margin-top: clamp(24px, 5svh, 56px); padding-top: clamp(16px, 2.6svh, 24px); border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
-    font-size: 14px; line-height: 1.4; color: var(--muted);
+    font-size: var(--t-ui); line-height: 1.4; color: var(--muted);
   }
   .seats-note a {
     display: inline-flex; align-items: center; gap: .3em; color: var(--ink); font-weight: 500;
@@ -225,16 +225,15 @@ const structuredData = {
   .quote-body { grid-area: 1 / 1; visibility: hidden; opacity: 0; view-transition-name: none; }
   .quote-body[data-on] { visibility: visible; opacity: 1; view-transition-name: words-quote; }
   .quote blockquote { margin: 0; }
-  .quote blockquote p { font-size: clamp(19px, min(2.1vw, 3.4svh), 28px); font-weight: 450; line-height: 1.32; letter-spacing: -.018em; text-wrap: pretty; }
-  .hl { font-style: normal; font-weight: 600; color: var(--brand); }
-  /* phones: the quote stays large text (19px+, phrase in bold) so the brand orange passes contrast on white */
-  @media (max-width: 620px) { .hl { font-weight: 700; } }
-  .quote figcaption { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: clamp(12px, 2svh, 18px); font-size: 14px; color: var(--muted); }
+  .quote blockquote p { font-size: var(--t-h4); font-weight: 450; line-height: 1.32; letter-spacing: -.018em; text-wrap: pretty; }
+  /* bold, so the brand orange passes contrast on white at every size (19px and up) */
+  .hl { font-style: normal; font-weight: 700; color: var(--brand); }
+  .quote figcaption { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: clamp(12px, 2svh, 18px); font-size: var(--t-ui); color: var(--muted); }
   .who { color: var(--ink); font-weight: 600; }
   .quote-nav { display: flex; gap: 10px; margin-top: clamp(16px, 3svh, 28px); }
   .nav-btn {
     width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer;
-    color: var(--ink); font-size: 16px;
+    color: var(--ink); font-size: var(--t-base);
     background: color-mix(in srgb, var(--page) 60%, transparent);
     -webkit-backdrop-filter: blur(12px) saturate(1.6); backdrop-filter: blur(12px) saturate(1.6);
     border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
@@ -262,19 +261,18 @@ const structuredData = {
     .window { grid-row: 3; align-self: auto; width: 100%; height: clamp(130px, 26svh, 320px); margin-top: clamp(18px, 3.4svh, 36px); }
     .intro-copy { grid-row: 4; align-self: auto; margin-top: clamp(16px, 3svh, 32px); max-width: 36em; }
     .quote { margin-top: clamp(16px, 3svh, 32px); }
-    .tiles { --cell: clamp(48px, min(14vw, 10svh), 92px); }
+    .tiles { --cell: clamp(48px, min(14vw, 7.6svh), 92px); }
   }
   @media (max-width: 620px) {
     /* phones: everything scales with the screen height so the introduction always fits one screen */
     .intro, .words { padding-block: clamp(8px, 1.8svh, 20px); }
-    .hello { font-size: 19px; margin-bottom: 6px; }
-    h1 { font-size: clamp(34px, min(11.4vw, 6.6svh), 54px); line-height: .98; }
+    .hello { margin-bottom: 6px; }
+    h1 { line-height: .98; }
     .window { height: clamp(110px, 22svh, 240px); margin-top: clamp(14px, 2.6svh, 28px); border-radius: 18px; }
     .window img { object-position: 54% 30%; }
-    .intro-copy { margin-top: clamp(14px, 2.4svh, 26px); font-size: clamp(15px, 2.1svh, 17px); line-height: 1.5; }
-    .intro-links { gap: 2px 22px; margin-top: .9em; font-size: 15px; }
+    .intro-copy { margin-top: clamp(14px, 2.4svh, 26px); line-height: 1.5; }
+    .intro-links { gap: 2px 22px; margin-top: .9em; }
     .intro-links a { min-height: 36px; }
-    h2 { font-size: clamp(20px, 6vw, 26px); }
     .words-stage { margin-top: clamp(10px, 2svh, 24px); }
     .quote { margin-top: clamp(10px, 2svh, 24px); }
     .quote-nav { margin-top: clamp(10px, 2svh, 24px); }
@@ -283,10 +281,12 @@ const structuredData = {
     .tiles .m-hide { display: none; }
     .face[aria-selected='true'] { grid-row: 1 / span 2; }
     .face[aria-selected='false'] { grid-column: 4; grid-row: 2; }
-    .seats-note { gap: 6px; margin-top: clamp(14px, 2.4svh, 24px); padding-top: 14px; font-size: 13px; }
+    .seats-note { gap: 6px; margin-top: clamp(14px, 2.4svh, 24px); padding-top: 14px; }
     .quote-mark { font-size: 44px; }
     .quote blockquote p { font-size: clamp(19px, 2.5svh, 21px); }
   }
+  /* the shortest phones: smaller tiles keep the testimonials on one screen */
+  @media (max-width: 620px) and (max-height: 700px) { .tiles { --cell: clamp(38px, 6.2svh, 48px); } .words h2 { font-size: var(--t-h3); } }
 </style>
 
 <script>

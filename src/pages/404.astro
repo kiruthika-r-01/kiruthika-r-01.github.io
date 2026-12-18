@@ -43,21 +43,21 @@ const routes = [
 
   /* kicker as on About: number, then a hairline rule (empty: you are nowhere yet) */
   .kicker { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(14px, 2.6svh, 26px); }
-  .n { font-size: 14px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .n { font-size: var(--t-ui); font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
   .rule { width: 56px; height: 1px; background: color-mix(in srgb, var(--ink) 16%, transparent); }
-  h1 { max-width: 12ch; font-size: clamp(46px, min(7vw, 11.5svh), 124px); font-weight: 500; line-height: .96; letter-spacing: -.048em; text-wrap: balance; }
+  h1 { max-width: 12ch; font-size: var(--t-hero); font-weight: 500; line-height: .96; letter-spacing: -.048em; text-wrap: balance; }
   h1 em { font-style: italic; }
 
   .home {
     display: inline-flex; align-items: center; gap: .4em; min-height: 44px; margin-top: clamp(18px, 3.4svh, 36px);
-    font-size: 18px; font-weight: 500; color: var(--ink); text-decoration: none;
+    font-size: var(--t-body); font-weight: 500; color: var(--ink); text-decoration: none;
     border-bottom: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); transition: color .2s ease, border-color .2s ease;
   }
   .home span { transition: transform .25s var(--ease); }
   .home:hover, .home:focus-visible, .home:active { color: var(--brand); border-color: var(--brand); }
   .home:hover span { transform: translateX(3px); }
   .routes { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 10px; }
-  .routes a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--muted); text-decoration: none; transition: color .2s ease; }
+  .routes a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-base); color: var(--muted); text-decoration: none; transition: color .2s ease; }
   .routes a:hover, .routes a:focus-visible { color: var(--brand); }
 
   /* ---- the numeral: huge, quiet, cropped by the fold's bottom edge (like the footer sign-off) */
@@ -77,12 +77,12 @@ const routes = [
   /* the crow stands on the top of the zero; its line sits beside its head */
   .perch {
     position: absolute; left: 50%; bottom: calc(100% - .02em); translate: -50% 0;
-    font-size: 16px; letter-spacing: normal; line-height: 0; color: var(--ink);
+    font-size: var(--t-base); letter-spacing: normal; line-height: 0; color: var(--ink);
     animation: land .7s var(--ease) .35s both;
   }
   .says {
     position: absolute; left: calc(100% + 10px); bottom: 62%; white-space: nowrap;
-    font-size: clamp(15px, 1.3vw, 17px); font-style: italic; font-weight: 400; line-height: 1.3; letter-spacing: -.01em; color: var(--muted);
+    font-size: var(--t-base); font-style: italic; font-weight: 400; line-height: 1.3; letter-spacing: -.01em; color: var(--muted);
     animation: say .5s ease 1s both;
   }
   @keyframes land { from { opacity: 0; translate: -50% -40px; } 70% { opacity: 1; translate: -50% 3px; } to { opacity: 1; translate: -50% 0; } }
@@ -98,6 +98,6 @@ const routes = [
     .numeral { --nz: clamp(150px, 52vw, 260px); }
     .perch :global([data-crow]) { scale: .7; transform-origin: 50% 100%; }
     /* no room beside the crow on a phone: the line sits above it */
-    .says { left: 50%; bottom: calc(70% + 10px); translate: -50% 0; font-size: 14px; }   /* the crow is drawn at .7 from its feet */
+    .says { left: 50%; bottom: calc(70% + 10px); translate: -50% 0; font-size: var(--t-ui); }   /* the crow is drawn at .7 from its feet */
   }
 </style>

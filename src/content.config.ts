@@ -19,6 +19,10 @@ const writings = defineCollection({
     og: z.string().optional(),
     seoTitle: z.string().optional(),        // the full title shown in search results (defaults to the title)
     seoDescription: z.string().optional(),  // the search snippet (defaults to the one-line summary or the opening)              // e.g. /og/writings-the-cat.jpg (1200 x 630)
+    // optional extras; an emptied box in Pages CMS saves as null, so all of them accept it
+    tldr: z.string().nullish(),             // Markdown, shown at the top of the text
+    faqs: z.array(z.object({ question: z.string().nullish(), answer: z.string().nullish() })).nullish(),
+    sources: z.string().nullish(),          // one per line, as pasted (see parseSources in src/lib/notes.ts)
   }).refine((d) => sections[d.section].topics.includes(d.topic), { message: 'This topic does not belong to the chosen section', path: ['topic'] }),
 });
 

@@ -1,0 +1,90 @@
+---
+/**
+ * The end of a piece: FAQs (one hairline row per question) and Sources (one row that opens the full list).
+ * Native <details>, so they work without JavaScript, from the keyboard, and with the browser's find-in-page.
+ * Either part is left out when it has nothing in it.
+ */
+import type { Source } from '../lib/notes';
+interface Props { faqs: { question: string; html: string }[]; sources: Source[] }
+const { faqs, sources } = Astro.props;
+---
+<div class="notes">
+  {faqs.length > 0 && (
+    <section aria-labelledby="faqs">
+      <h2 id="faqs">FAQs</h2>
+      <div class="rows">
+        {faqs.map((f) => (
+          <details>
+            <summary><span class="q">{f.question}</span><span class="sign" aria-hidden="true"></span></summary>
+            <div class="answer" set:html={f.html} />
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+  {sources.length > 0 && (
+    <section aria-labelledby="sources">
+      <details class="sources">
+        <summary><h2 id="sources">Sources</h2><span class="count">{sources.length}</span><span class="sign" aria-hidden="true"></span></summary>
+        <ol>
+          {sources.map((s, i) => {
+            const inner = <><span class="n" aria-hidden="true">{i + 1}</span><span class="t">{s.title}{s.domain && <span class="d">{s.domain}</span>}</span>{s.url && <span class="go" aria-hidden="true">↗</span>}</>;
+            return <li>{s.url ? <a href={s.url} target="_blank" rel="noopener">{inner}</a> : <div>{inner}</div>}</li>;
+          })}
+        </ol>
+      </details>
+    </section>
+  )}
+</div>
+
+<style>
+  .notes { margin-top: clamp(64px, 10svh, 104px); interpolate-size: allow-keywords; }
+  section + section { margin-top: clamp(48px, 7svh, 72px); }
+  h2 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 500; line-height: 1.15; letter-spacing: -.03em; }
+  .rows { margin-top: clamp(16px, 2.4svh, 24px); border-top: 1px solid var(--line); }
+  .rows details { border-bottom: 1px solid var(--line); }
+
+  summary { display: flex; align-items: center; gap: 16px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 6px; }
+  .rows summary { padding-block: clamp(16px, 1.5vw, 20px); }
+  .q { flex: 1; font-size: clamp(18px, 1.45vw, 21px); font-weight: 500; line-height: 1.35; letter-spacing: -.014em; text-wrap: pretty; transition: color .2s ease; }
+
+  /* plus that becomes a minus */
+  .sign { position: relative; flex: none; width: 14px; height: 14px; margin-right: 2px; color: var(--muted); transition: color .2s ease; }
+  .sign::before, .sign::after { content: ''; position: absolute; left: 0; top: 6.25px; width: 14px; height: 1.5px; border-radius: 1px; background: currentColor; transition: transform .35s var(--ease); }
+  .sign::after { transform: rotate(90deg); }
+  details[open] > summary .sign::after { transform: rotate(0deg); }
+  details[open] > summary .sign, summary:hover .sign { color: var(--brand); }
+
+  /* opens smoothly where the browser can animate to a natural height; elsewhere it simply opens */
+  details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .4s var(--ease), opacity .3s ease, content-visibility .4s allow-discrete; }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+
+  .answer { padding: 0 40px 22px 0; }
+  .answer :global(p), .answer :global(li) { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.65; color: var(--muted); text-wrap: pretty; }
+  .answer :global(* + p), .answer :global(* + ul), .answer :global(* + ol) { margin-top: .8em; }
+
+  .sources { border-block: 1px solid var(--line); }
+  .sources summary { padding-block: clamp(18px, 1.8vw, 24px); }
+  .count { margin-right: auto; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; transform: translateY(.25em); }
+  ol { margin: 0; padding: 0 0 14px; list-style: none; }
+  li { margin: 0; }
+  li > * { display: grid; grid-template-columns: 2em 1fr auto; gap: 0 12px; align-items: baseline; padding: 11px 2px; border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); font-size: 15px; line-height: 1.45; letter-spacing: -.004em; color: var(--ink); }
+  li > a { text-decoration: none; }
+  .n { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .t { min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; text-decoration: underline transparent 1px; text-underline-offset: .22em; transition: text-decoration-color .2s ease; }
+  .d { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+  .go { font-size: 14px; color: var(--muted); transition: color .2s ease, transform .25s var(--ease); }
+  li > a:focus-visible { outline: 2px solid var(--brand); outline-offset: 0; border-radius: 6px; }
+  li > a:focus-visible .n, li > a:focus-visible .go { color: var(--brand-ink); }
+  @media (hover: hover) {
+    li > a:hover .n, li > a:hover .go { color: var(--brand-ink); }
+    li > a:hover .go { transform: translate(2px, -2px); }
+    li > a:hover .t { text-decoration-color: var(--brand); }
+  }
+
+  @media (max-width: 820px) { .answer { padding-right: 24px; } }
+  @media (prefers-reduced-motion: reduce) { details::details-content, .sign::before, .sign::after, .go { transition: none; } }
+  @media print { details::details-content { block-size: auto; opacity: 1; content-visibility: visible; } }
+</style>

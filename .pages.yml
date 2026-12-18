@@ -528,7 +528,7 @@ content:
         type: boolean
         default: false
       - name: cover
-        label: Cover image (optional; shown beside the title; at least 760px wide)
+        label: Cover image (optional; shown beside the title; banner 1600 x 900, or square 800 x 800)
         type: image
         options:
           media: writing-covers
@@ -543,6 +543,29 @@ content:
         type: image
         options:
           media: share-images
+      - name: tldr
+        label: TL;DR (optional; leave empty to hide)
+        description: Shown in its own panel above the text. A short paragraph or a few bullets. No need to type the heading.
+        type: rich-text
       - name: body
         label: Text
         type: rich-text
+      - name: faqs
+        label: FAQs (optional; leave empty to hide)
+        description: Shown after the text as an accordion. No need to type the heading or the numbers.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {question}'
+        fields:
+          - name: question
+            label: Question
+            type: string
+          - name: answer
+            label: Answer
+            type: rich-text
+      - name: sources
+        label: Sources (optional; leave empty to hide)
+        description: 'Paste the whole list, one source per line. Title followed by its link, Markdown links and plain links all work, with or without numbers. The site numbers them in this order.'
+        type: text

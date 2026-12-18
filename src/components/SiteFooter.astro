@@ -114,12 +114,11 @@ const buildIstTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata'
   .soon { font-size: 10px; color: var(--plate-muted); }
   .col-label { font-size: 12px; line-height: 28px; color: var(--plate-muted); }
   .ai-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-  .col a.llms { color: var(--plate-muted); font-variant-numeric: tabular-nums; }
+  .col a.llms { color: var(--plate-muted); }
   .col a.llms:hover { color: #FF6A2B; }
   .col-meta { align-items: flex-end; text-align: right; color: var(--plate-muted); }
   .col-meta p { margin: 0; line-height: 28px; }
   .meta-info, .meta-links { display: flex; flex-direction: column; align-items: inherit; gap: 4px; }
-  .col-meta time { font-variant-numeric: tabular-nums; }
   /* "Open to work": a quiet row like the others, with a small static sailboat */
   .open { display: inline-flex; align-items: center; gap: 7px; min-height: 28px; line-height: 28px; color: var(--plate-muted) !important; font-size: 15px; }
   .open:hover, .open:focus-visible { color: #FF6A2B !important; }
@@ -187,13 +186,14 @@ const buildIstTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata'
     .col-ai, .col-meta { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .08); }
     .col-ai { gap: 2px; }
     /* details on phones: the two links first, on the same two columns as the links above;
-       then the small print (place, time, copyright) as one quiet block, always two lines */
-    .col-meta { row-gap: 12px; }
-    .meta-links { order: -1; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-    .meta-info { grid-column: 1 / -1; display: block; font-size: 13px; line-height: 21px; }
+       then the small print (place, time, copyright) on one line. All of it is one size, which follows the plate's
+       width so the line always fits (it is about 27 times as long as its font size) */
+    .col-meta { gap: 6px 20px; font-size: min(13px, calc(100cqi / 27)); }
+    .meta-links a { font-size: inherit; line-height: 28px; }
+    .meta-links { order: -1; grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: inherit; }
+    .meta-info { grid-column: 1 / -1; display: block; line-height: 21px; white-space: nowrap; }
     .meta-info p { display: inline; line-height: inherit; }
-    .meta-info p:first-child::after { content: ' \00B7 '; white-space: pre; }
-    .meta-info p:nth-child(2)::after { content: '\A'; white-space: pre; }
+    .meta-info p:not(:last-child)::after { content: ' \00B7'; }
     .ai-links { flex-direction: row; flex-wrap: wrap; gap: 0 18px; }
   }
   @media (max-width: 620px) {
@@ -203,7 +203,7 @@ const buildIstTime = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata'
     .silhouette { -webkit-mask-size: 100% 100%; mask: radial-gradient(ellipse 46% 170% at 50% 100%, #000 55%, transparent 100%); -webkit-mask: radial-gradient(ellipse 46% 170% at 50% 100%, #000 55%, transparent 100%); }
   }
   @media (max-width: 620px) { .signoff { margin-top: 76px; } }
-  @media (max-width: 420px) { .plate-top { font-size: 14px; gap: 18px 16px; } .ai-links { gap: 0 14px; } .col-ai, .col-meta { padding-top: 14px; } }
+  @media (max-width: 420px) { .plate-top { font-size: 14px; gap: 18px 16px; } .col-meta { column-gap: 16px; } .ai-links { gap: 0 14px; } .col-ai, .col-meta { padding-top: 14px; } }
 </style>
 
 <script>

@@ -43,12 +43,14 @@ export const allTopics = [...sections.personal.topics, ...sections.work.topics];
 
 export const srcset = (k: SectionKey) => `${sections[k].photo.small} 900w, ${sections[k].photo.large} 1600w`;
 
-type Entry = { id: string; body?: string; data: { section: SectionKey; date: Date; draft?: boolean } };
+type Entry = { id: string; body?: string; data: { section: SectionKey; date: Date; draft?: boolean; tldr?: string | null; faqs?: { question?: string | null; answer?: string | null }[] | null } };
 export const slugOf = (e: { id: string }) => e.id.replace(/\.mdx?$/, '');
 export const hrefOf = (e: Entry) => `/writings/${e.data.section}/${slugOf(e)}/`;
 export const newestFirst = <T extends Entry>(list: T[]) => [...list].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 export const published = <T extends Entry>(list: T[]) => list.filter((e) => !e.data.draft);
-export const minutesOf = (e: Entry) => Math.max(1, Math.round((e.body ?? '').split(/\s+/).filter(Boolean).length / 230));
+// the TL;DR and FAQs are read too; the sources are not
+const readable = (e: Entry) => [e.body, e.data.tldr, ...(e.data.faqs ?? []).flatMap((f) => [f.question, f.answer])].filter(Boolean).join(' ');
+export const minutesOf = (e: Entry) => Math.max(1, Math.round(readable(e).split(/\s+/).filter(Boolean).length / 230));
 export const shortDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' });
 export const longDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
 /** A plain-text summary from the opening of a piece, for meta descriptions when there is no one-line summary. */

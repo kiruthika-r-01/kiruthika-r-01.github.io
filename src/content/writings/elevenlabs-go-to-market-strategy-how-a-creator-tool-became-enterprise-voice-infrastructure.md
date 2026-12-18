@@ -13,11 +13,73 @@ seoDescription: >-
 draft: false
 cover: /images/writings/covers/OG - Elevenlab's GTM Blog Post.jpg
 og: /og/OG - Elevenlab's GTM Blog Post.jpg
+tldr: |-
+  ElevenLabs’ go-to-market strategy has creators and developers signing up on their own while a sales team sells to enterprises, mostly from inbound as of February 2026. The product is split three ways, each with its own page. Enterprise was about 55% of $600 million in ARR in September 2026. The other 45% is more than the whole company had announced a year earlier.
+faqs:
+  - question: |-
+      What is ElevenLabs’ go-to-market strategy?
+    answer: |-
+      Creators and developers sign up and pay on their own, and a sales team sells to enterprises, mostly from inbound as of February 2026. The product is split into ElevenCreative, ElevenAPI and ElevenAgents, each with its own pitch.⁸ ¹²
+  - question: |-
+      Is ElevenLabs product-led or sales-led?
+    answer: |-
+      It’s both. Enterprise was about 55% of ARR in September 2026, and most of the rest came from small businesses, developers and creators.⁶
+  - question: |-
+      How does ElevenLabs make money?
+    answer: |-
+      Monthly plans from $6 to $990, usage charges for its API and voice agents, and custom enterprise contracts.¹⁷ ³³
+  - question: |-
+      What is ElevenLabs’ revenue?
+    answer: |-
+      About $600 million in annual recurring revenue as of September 2026, according to its CEO.⁶ A later $700 million figure came from one unnamed person in a Bloomberg report.¹⁰
+  - question: |-
+      What is ElevenLabs’ valuation?
+    answer: |-
+      $22 billion, set in September 2026 by a $300 million employee share sale.³⁴ It was reported to be in early talks at $33 billion in November.¹⁰
+  - question: |-
+      Who are ElevenLabs’ competitors?
+    answer: |-
+      Cartesia and Deepgram for developers, Retell for contact centres, and Google and OpenAI with voice inside their bigger platforms. In India it’s mainly Sarvam.
+  - question: |-
+      Who founded ElevenLabs?
+    answer: |-
+      Mati Staniszewski (CEO) and Piotr Dąbkowski (CTO), in 2022.⁴
+sources: |-
+  1. [The Twenty Minute VC, interview with Mati Staniszewski, September 2025 (transcript)](https://ulisten.ai/channels/20vc/elevenlabs-ceo-co-founder-mati-staniszewski-the-untold-story_whVdDLtkiKs/transcript)
+  2. [Sequoia Capital, Training Data podcast with Mati Staniszewski](https://sequoiacap.com/podcast/training-data-mati-staniszewski)
+  3. [Concept Ventures, “ElevenLabs raises $19m Series A,” 2023](https://concept.vc/news/elevenlabs-raises-19m-series-a)
+  4. [Wikipedia, “ElevenLabs,” read December 2026](https://en.wikipedia.org/wiki/ElevenLabs)
+  5. [ElevenLabs, employee tender offer announcement, 8 September 2025](https://elevenlabs.io/blog/announcing-an-employee-tender)
+  6. [TechCrunch, interview with the CEO of ElevenLabs, 24 September 2026](https://techcrunch.com/2026/09/24/twenty-minutes-with-the-ceo-of-elevenlabs-now-reportedly-valued-at-22-billion/)
+  7. [The Next Web, ElevenLabs’ CEO at the RAISE Summit, 8 July 2026](https://thenextweb.com/news/elevenlabs-mati-staniszewski-raise-summit-revenue-ai-labs)
+  8. [ElevenLabs, “ElevenLabs raises $500M Series D at $11B valuation,” 4 February 2026](https://elevenlabs.io/blog/series-d)
+  9. [ElevenLabs, “ElevenLabs crosses $500M ARR,” 5 May 2026](https://elevenlabs.io/blog/500m-arr-and-new-investors)
+  10. [Analytics India Magazine, report on ElevenLabs’ $33 billion funding talks, citing Bloomberg, November 2026](https://analyticsindiamag.com/ai-news/elevenlabs-targets-33-billion-valuation-in-fresh-funding-round-report)
+  11. [SaaStr, interview with Carles Reina, 9 September 2026](https://saastr.com/elevenlabs-went-from-0-to-600m-arr-in-41-months-when-the-ai-agent-closes-the-deal-they-still-pay-the-human-with-carles-reina-first-vp-of-revenue)
+  12. [The Twenty Minute VC, interview with Carles Reina, February 2026 (transcript)](https://rosetta.to/u/20vc/the-ruthless-sales-culture-behind-elevenlabs-growth-carles-reina)
+  13. [ElevenLabs, Partner Program announcement, 11 November 2026](https://elevenlabs.io/blog/partner-program)
+  14. [ElevenLabs, “Ashley Kramer joins ElevenLabs as Chief Revenue Officer,” 2 September 2026](https://elevenlabs.io/blog/cro)
+  15. [BidClub, summary of the 20Growth interview with Luke Harries](https://bidclub.ai/e/20growth-6-6b-growth-engine-behind-elevenlabs-wh)
+  16. [Sub Club by RevenueCat, interview with Luke Harries, 2026 (transcript)](https://share.transistor.fm/s/7591d082/transcript.txt)
+  17. [ElevenLabs, pricing page, read 18 December 2026](https://elevenlabs.io/pricing)
+  18. [ElevenLabs, “$22 million earned by voice creators on ElevenLabs,” updated 3 November 2026](https://elevenlabs.io/blog/22-million-earned-by-voice-creators-on-elevenlabs)
+  19. [ElevenLabs, affiliate programme page, read 18 December 2026](https://elevenlabs.io/affiliate)
+  20. [The Twenty Minute VC, 20Growth interview with Luke Harries (transcript)](https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20growth-the-66b-growth-engine-behind-elevenlabs-why-elevenlabs-do-not-have-pms-the-7-part-launch-pl)
+  21. [AI Tinkerers Bengaluru, ElevenLabs Worldwide Hackathon, 11 December 2025](https://bengaluru.aitinkerers.org/p/elevenlabs-global-hackathon-bengaluru)
+  22. [Artificial Analysis, text-to-speech leaderboard, read 18 December 2026](https://artificialanalysis.ai/text-to-speech/leaderboard)
+  23. [Cartesia, homepage, read 18 December 2026](https://cartesia.ai)
+  24. [Deepgram, homepage, read 18 December 2026](https://deepgram.com)
+  25. [TechCrunch, “Deepgram acquires Pipecat maker Daily,” 29 October 2026](https://techcrunch.com/2026/10/29/deepgram-acquires-pipecat-maker-daily-to-bolster-its-voice-ai-infrastructure/)
+  26. [Retell AI, homepage, read 18 December 2026](https://www.retellai.com)
+  27. [Dealroom, Retell AI’s $100 million run rate, 29 October 2026](https://dealroom.co/news/167892-retell-ai-reaches-100m-arr/)
+  28. [TechCrunch, “ElevenLabs CEO says AI audio models will be commoditized over time,” 29 October 2025](https://techcrunch.com/2025/10/29/elevenlabs-ceo-says-ai-audio-models-will-be-commoditized-over-time/)
+  29. [Trustpilot, ElevenLabs reviews, page as of early November 2026](https://www.trustpilot.com/review/elevenlabs.io)
+  30. [ElevenLabs, announcements from its New York Summit, 11 November 2026](https://elevenlabs.io/blog/nyc-summit)
+  31. [ElevenLabs, India page, read December 2026](https://elevenlabs.io/india)
+  32. [ElevenLabs, Bengaluru office announcement, 14 December 2026](https://elevenlabs.io/blog/elevenlabs-bengaluru-office-karnataka-mou)
+  33. [ElevenLabs, ElevenAgents pricing page, read 18 December 2026](https://elevenlabs.io/pricing/agents)
+  34. [ElevenLabs, “ElevenLabs valuation increases to $22 billion,” 30 September 2026](https://elevenlabs.io/blog/tender-22bn)
 ---
-## **TL;DR**
-
-ElevenLabs’ go-to-market strategy has creators and developers signing up on their own while a sales team sells to enterprises, mostly from inbound as of February 2026. The product is split three ways, each with its own page. Enterprise was about 55% of $600 million in ARR in September 2026. The other 45% is more than the whole company had announced a year earlier.
-
 One of ElevenLabs’ early users was an author who wanted his book as audio. The text box took about a tweet’s worth of text, so he pasted the book in around 500 times, downloaded every clip and stitched them together. Then he asked if his author friends could get access too.¹
 
 He wasn’t who they had set out to build for. They were trying to fix dubbing. But he’s a good example of how this company found its first customers, where somebody turns up on their own, uses the product harder than anyone expected, and brings more people like them.
@@ -108,57 +170,3 @@ ElevenLabs calls India its second-largest market outside the US, and it opened i
 ## **What you can’t see from outside**
 
 All of the revenue figures are the company’s own and nothing is audited. The 2025 split was enterprise against self-serve, and the 2026 one was enterprise against mostly small businesses, developers and creators, so they don’t line up perfectly. I couldn’t find churn, CAC or how many free users ever pay.
-
-## **FAQs**
-
-1. What is ElevenLabs’ go-to-market strategy?  
-Creators and developers sign up and pay on their own, and a sales team sells to enterprises, mostly from inbound as of February 2026. The product is split into ElevenCreative, ElevenAPI and ElevenAgents, each with its own pitch.⁸ ¹²
-2. Is ElevenLabs product-led or sales-led?  
-It’s both. Enterprise was about 55% of ARR in September 2026, and most of the rest came from small businesses, developers and creators.⁶
-3. How does ElevenLabs make money?  
-Monthly plans from $6 to $990, usage charges for its API and voice agents, and custom enterprise contracts.¹⁷ ³³
-4. What is ElevenLabs’ revenue?  
-About $600 million in annual recurring revenue as of September 2026, according to its CEO.⁶ A later $700 million figure came from one unnamed person in a Bloomberg report.¹⁰
-5. What is ElevenLabs’ valuation?  
-$22 billion, set in September 2026 by a $300 million employee share sale.³⁴ It was reported to be in early talks at $33 billion in November.¹⁰
-6. Who are ElevenLabs’ competitors?  
-Cartesia and Deepgram for developers, Retell for contact centres, and Google and OpenAI with voice inside their bigger platforms. In India it’s mainly Sarvam.
-7. Who founded ElevenLabs?  
-Mati Staniszewski (CEO) and Piotr Dąbkowski (CTO), in 2022.⁴
-
-## **Sources**
-
-1. [The Twenty Minute VC, interview with Mati Staniszewski, September 2025 (transcript)](https://ulisten.ai/channels/20vc/elevenlabs-ceo-co-founder-mati-staniszewski-the-untold-story_whVdDLtkiKs/transcript)
-2. [Sequoia Capital, Training Data podcast with Mati Staniszewski](https://sequoiacap.com/podcast/training-data-mati-staniszewski)
-3. [Concept Ventures, “ElevenLabs raises $19m Series A,” 2023](https://concept.vc/news/elevenlabs-raises-19m-series-a)
-4. [Wikipedia, “ElevenLabs,” read December 2026](https://en.wikipedia.org/wiki/ElevenLabs)
-5. [ElevenLabs, employee tender offer announcement, 8 September 2025](https://elevenlabs.io/blog/announcing-an-employee-tender)
-6. [TechCrunch, interview with the CEO of ElevenLabs, 24 September 2026](https://techcrunch.com/2026/09/24/twenty-minutes-with-the-ceo-of-elevenlabs-now-reportedly-valued-at-22-billion/)
-7. [The Next Web, ElevenLabs’ CEO at the RAISE Summit, 8 July 2026](https://thenextweb.com/news/elevenlabs-mati-staniszewski-raise-summit-revenue-ai-labs)
-8. [ElevenLabs, “ElevenLabs raises $500M Series D at $11B valuation,” 4 February 2026](https://elevenlabs.io/blog/series-d)
-9. [ElevenLabs, “ElevenLabs crosses $500M ARR,” 5 May 2026](https://elevenlabs.io/blog/500m-arr-and-new-investors)
-10. [Analytics India Magazine, report on ElevenLabs’ $33 billion funding talks, citing Bloomberg, November 2026](https://analyticsindiamag.com/ai-news/elevenlabs-targets-33-billion-valuation-in-fresh-funding-round-report)
-11. [SaaStr, interview with Carles Reina, 9 September 2026](https://saastr.com/elevenlabs-went-from-0-to-600m-arr-in-41-months-when-the-ai-agent-closes-the-deal-they-still-pay-the-human-with-carles-reina-first-vp-of-revenue)
-12. [The Twenty Minute VC, interview with Carles Reina, February 2026 (transcript)](https://rosetta.to/u/20vc/the-ruthless-sales-culture-behind-elevenlabs-growth-carles-reina)
-13. [ElevenLabs, Partner Program announcement, 11 November 2026](https://elevenlabs.io/blog/partner-program)
-14. [ElevenLabs, “Ashley Kramer joins ElevenLabs as Chief Revenue Officer,” 2 September 2026](https://elevenlabs.io/blog/cro)
-15. [BidClub, summary of the 20Growth interview with Luke Harries](https://bidclub.ai/e/20growth-6-6b-growth-engine-behind-elevenlabs-wh)
-16. [Sub Club by RevenueCat, interview with Luke Harries, 2026 (transcript)](https://share.transistor.fm/s/7591d082/transcript.txt)
-17. [ElevenLabs, pricing page, read 18 December 2026](https://elevenlabs.io/pricing)
-18. [ElevenLabs, “$22 million earned by voice creators on ElevenLabs,” updated 3 November 2026](https://elevenlabs.io/blog/22-million-earned-by-voice-creators-on-elevenlabs)
-19. [ElevenLabs, affiliate programme page, read 18 December 2026](https://elevenlabs.io/affiliate)
-20. [The Twenty Minute VC, 20Growth interview with Luke Harries (transcript)](https://pod.wave.co/podcast/the-twenty-minute-vc-20vc-venture-capital-startup-funding-the-pitch-1e981323-c0dd-4e94-a605-8cc1614fbd59/20growth-the-66b-growth-engine-behind-elevenlabs-why-elevenlabs-do-not-have-pms-the-7-part-launch-pl)
-21. [AI Tinkerers Bengaluru, ElevenLabs Worldwide Hackathon, 11 December 2025](https://bengaluru.aitinkerers.org/p/elevenlabs-global-hackathon-bengaluru)
-22. [Artificial Analysis, text-to-speech leaderboard, read 18 December 2026](https://artificialanalysis.ai/text-to-speech/leaderboard)
-23. [Cartesia, homepage, read 18 December 2026](https://cartesia.ai)
-24. [Deepgram, homepage, read 18 December 2026](https://deepgram.com)
-25. [TechCrunch, “Deepgram acquires Pipecat maker Daily,” 29 October 2026](https://techcrunch.com/2026/10/29/deepgram-acquires-pipecat-maker-daily-to-bolster-its-voice-ai-infrastructure/)
-26. [Retell AI, homepage, read 18 December 2026](https://www.retellai.com)
-27. [Dealroom, Retell AI’s $100 million run rate, 29 October 2026](https://dealroom.co/news/167892-retell-ai-reaches-100m-arr/)
-28. [TechCrunch, “ElevenLabs CEO says AI audio models will be commoditized over time,” 29 October 2025](https://techcrunch.com/2025/10/29/elevenlabs-ceo-says-ai-audio-models-will-be-commoditized-over-time/)
-29. [Trustpilot, ElevenLabs reviews, page as of early November 2026](https://www.trustpilot.com/review/elevenlabs.io)
-30. [ElevenLabs, announcements from its New York Summit, 11 November 2026](https://elevenlabs.io/blog/nyc-summit)
-31. [ElevenLabs, India page, read December 2026](https://elevenlabs.io/india)
-32. [ElevenLabs, Bengaluru office announcement, 14 December 2026](https://elevenlabs.io/blog/elevenlabs-bengaluru-office-karnataka-mou)
-33. [ElevenLabs, ElevenAgents pricing page, read 18 December 2026](https://elevenlabs.io/pricing/agents)
-34. [ElevenLabs, “ElevenLabs valuation increases to $22 billion,” 30 September 2026](https://elevenlabs.io/blog/tender-22bn)

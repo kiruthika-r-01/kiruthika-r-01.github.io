@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { sections, published, newestFirst, hrefOf, excerpt } from '../../lib/writings';
+import { sections, published, newestFirst, hrefOf, fileSlug, excerpt } from '../../lib/writings';
 
 // /writings/rss.xml: a plain RSS 2.0 feed of every published piece (no dependency needed)
 const site = 'https://imkiruthika.in';
@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
 ${items.map((e) => `    <item>
       <title>${esc(e.data.title)}</title>
       <link>${site}${hrefOf(e)}</link>
-      <guid isPermaLink="true">${site}${hrefOf(e)}</guid>
+      <guid isPermaLink="true">${site}/writings/${e.data.section}/${fileSlug(e)}/</guid>
       <pubDate>${e.data.date.toUTCString()}</pubDate>
       <category>${esc(sections[e.data.section].name)}</category>
       <category>${esc(e.data.topic)}</category>

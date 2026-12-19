@@ -2,11 +2,13 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { sectionKeys, sections, allTopics } from './lib/writings';
 
-// One Markdown file per piece in src/content/writings (edited in Pages CMS). The file name is the URL slug.
+// One Markdown file per piece in src/content/writings (edited in Pages CMS). The URL is the piece's
+// own slug (urlSlug), or the file name when that box is empty (see slugOf in src/lib/writings.ts).
 const writings = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/writings' }),
   schema: z.object({
     title: z.string(),
+    urlSlug: z.string().nullish(),          // the last part of the address; cleaned up by cleanSlug
     dek: z.string().optional(),             // optional one-line summary, shown in lists and used for SEO
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),

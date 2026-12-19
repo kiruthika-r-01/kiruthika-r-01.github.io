@@ -495,6 +495,10 @@ content:
         label: Title
         type: string
         required: true
+      - name: urlSlug
+        label: URL slug (optional; the last part of the web address)
+        description: 'For example elevenlabs-gtm-strategy. Use a few short words with hyphens between them. Leave it empty to use the title. If you change it on a live post, the title-based address forwards to the new one.'
+        type: string
       - name: dek
         label: One-line summary (optional; shown under the title in lists, and used by search engines)
         type: string

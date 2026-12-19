@@ -43,8 +43,13 @@ export const allTopics = [...sections.personal.topics, ...sections.work.topics];
 
 export const srcset = (k: SectionKey) => `${sections[k].photo.small} 900w, ${sections[k].photo.large} 1600w`;
 
-type Entry = { id: string; body?: string; data: { section: SectionKey; date: Date; draft?: boolean; tldr?: string | null; faqs?: { question?: string | null; answer?: string | null }[] | null } };
-export const slugOf = (e: { id: string }) => e.id.replace(/\.mdx?$/, '');
+type Entry = { id: string; body?: string; data: { section: SectionKey; date: Date; urlSlug?: string | null; draft?: boolean; tldr?: string | null; faqs?: { question?: string | null; answer?: string | null }[] | null } };
+/** Whatever is typed in the URL slug box as a valid slug: "My New Post" or a pasted full address both work. */
+export const cleanSlug = (typed?: string | null) => (typed ?? '').trim().replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop()!
+  .normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+/** The slug that comes from the file name, which Pages CMS makes from the title. */
+export const fileSlug = (e: { id: string }) => e.id.replace(/\.mdx?$/, '');
+export const slugOf = (e: { id: string; data: { urlSlug?: string | null } }) => cleanSlug(e.data.urlSlug) || fileSlug(e);
 export const hrefOf = (e: Entry) => `/writings/${e.data.section}/${slugOf(e)}/`;
 export const newestFirst = <T extends Entry>(list: T[]) => [...list].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 export const published = <T extends Entry>(list: T[]) => list.filter((e) => !e.data.draft);

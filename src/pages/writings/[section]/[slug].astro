@@ -14,13 +14,26 @@ import WritingList from '../../../components/WritingList.astro';
 import Tldr from '../../../components/Tldr.astro';
 import ArticleNotes from '../../../components/ArticleNotes.astro';
 import { markdown, completeFaqs, parseSources } from '../../../lib/notes';
-import { sections, srcset, published, slugOf, minutesOf, longDate, excerpt, imageSize, assetUrl } from '../../../lib/writings';
+import { sections, srcset, published, slugOf, fileSlug, hrefOf, minutesOf, longDate, excerpt, imageSize, assetUrl } from '../../../lib/writings';
 
 export async function getStaticPaths() {
   const all = published(await getCollection('writings'));
-  return all.map((entry) => ({ params: { section: entry.data.section, slug: slugOf(entry) }, props: { entry, all } }));
+  const taken = new Map<string, string>();
+  for (const entry of all) {
+    const href = hrefOf(entry);
+    // stop the build (the live site stays as it is) rather than let one piece silently replace another
+    if (taken.has(href)) throw new Error(`Two writings use the same address ${href}: "${taken.get(href)}" and "${entry.data.title}". Change the URL slug of one of them in Pages CMS.`);
+    taken.set(href, entry.data.title);
+  }
+  return [
+    ...all.map((entry) => ({ params: { section: entry.data.section, slug: slugOf(entry) }, props: { entry, all, moved: false } })),
+    // a piece with its own slug: its title-based address forwards to it, so links shared earlier keep working
+    ...all.filter((entry) => slugOf(entry) !== fileSlug(entry) && !taken.has(`/writings/${entry.data.section}/${fileSlug(entry)}/`))
+      .map((entry) => ({ params: { section: entry.data.section, slug: fileSlug(entry) }, props: { entry, all, moved: true } })),
+  ];
 }
-const { entry, all } = Astro.props as { entry: CollectionEntry<'writings'>; all: CollectionEntry<'writings'>[] };
+const { entry, all, moved } = Astro.props as { entry: CollectionEntry<'writings'>; all: CollectionEntry<'writings'>[]; moved: boolean };
+if (moved) return Astro.redirect(hrefOf(entry), 301);
 const { Content } = await render(entry);
 const d = entry.data;
 const s = sections[d.section];
